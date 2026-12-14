@@ -1,0 +1,13 @@
+﻿# Python virtual environment
+.venv/
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+
+# Local SQLite database
+*.sqlite3
+
+# Dataset and generated model outputs
+/data/
+/outputs/

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173c35">
+<title>Afrieye | Kenyan Community Screening Workspace</title>
+<style>
+:root{--bg:#f4f6f1;--paper:#fff;--nav:#173c35;--nav2:#24564c;--ink:#18332d;--muted:#63766e;--line:#dce5df;--green:#167a68;--soft:#e5f3ef;--warn:#8a581c;--warnbg:#fff4e5;--red:#9d3d3d;--shadow:0 8px 24px rgba(24,51,45,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #78bba8;outline-offset:2px}
+.shell{min-height:100vh;display:grid;grid-template-columns:235px 1fr}.sidebar{background:var(--nav);color:#f7fbf8;padding:24px 16px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:11px;padding:0 7px}.mark{width:40px;height:40px;border-radius:12px;background:#d9efe7;color:var(--nav);display:grid;place-items:center;font-weight:900;font-size:20px}.brand b{font-size:18px}.brand small{display:block;color:#bfd2ca;font-size:11px;margin-top:3px}.navlabel{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#a8c3b8;font-weight:800;padding:0 10px 5px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#d7e5df;text-align:left;padding:12px 10px;border-radius:10px;font-weight:700;font-size:13px}.nav button:hover,.nav button.active{background:var(--nav2);color:white}.nav button.active{box-shadow:inset 3px 0 #8bd0bc}.worker{margin-top:auto;border-top:1px solid #42655c;padding:16px 5px 0;display:flex;gap:10px;align-items:center}.avatar{width:37px;height:37px;border-radius:50%;background:#cbe5d9;color:#19483d;display:grid;place-items:center;font-weight:800;font-size:12px}.worker b{display:block;font-size:12px}.worker small{display:block;color:#bfd2ca;font-size:10px;margin-top:3px}
+main{min-width:0}.top{height:66px;background:#ffffffdc;border-bottom:1px solid var(--line);padding:0 30px;display:flex;justify-content:space-between;align-items:center}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.demo{background:var(--warnbg);color:var(--warn);border-radius:99px;padding:7px 10px;font-weight:800;font-size:10px}.content{max-width:1350px;margin:auto;padding:28px 30px 45px}.view{display:none}.view.active{display:block}.head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;margin-bottom:8px}h1{font-size:29px;letter-spacing:-.04em;margin:0}h2{font-size:17px;margin:0}p{margin:0}.sub{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.45}.btn{border:1px solid transparent;border-radius:9px;padding:11px 15px;font-size:12px;font-weight:800}.primary{background:var(--green);color:white}.primary:hover{background:#105f52}.secondary{background:white;border-color:var(--line);color:var(--ink)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.alert{padding:12px 14px;border-radius:9px;font-size:12px;line-height:1.5;margin-bottom:16px}.warning{background:var(--warnbg);border:1px solid #f0dfc1;color:#76501e}.info{background:#edf5f8;border:1px solid #d5e7ed;color:#31596a}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:17px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:15px}.stat span{display:block;color:var(--muted);font-size:11px;font-weight:700}.stat strong{display:block;font-size:26px;margin-top:7px}.stat small{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.85fr);gap:16px;align-items:start}.stack{display:grid;gap:16px;min-width:0}.panelhead{padding:17px 19px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.hint{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}.panelbody{padding:0 19px 19px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:11px;color:#405c53;font-weight:800}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:white;padding:10px 11px;color:var(--ink);font-size:12px}input,select{height:41px}textarea{min-height:75px;resize:vertical}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.upload{border:1.5px dashed #b9cbc2;border-radius:11px;background:#fbfdfb;text-align:center;padding:19px}.upload .symbol{font-size:26px}.upload b{display:block;font-size:13px;margin-top:5px}.upload p{font-size:11px;color:var(--muted);margin:5px 0 12px}.upload input{height:auto;border:0;max-width:100%;padding:0}.preview{display:none;max-width:100%;max-height:200px;object-fit:contain;margin:12px auto 0;border:1px solid var(--line);border-radius:8px}.filemeta{font-size:10px;color:var(--muted);margin-top:7px}.note{background:#f8f6ed;border-left:3px solid #c89a4b;padding:11px 12px;border-radius:6px;color:#705628;font-size:11px;line-height:1.5;margin-top:12px}.status{display:flex;gap:10px;align-items:flex-start}.statusicon{width:32px;height:32px;background:var(--warnbg);border-radius:9px;display:grid;place-items:center;color:var(--warn);font-weight:900;flex:0 0 auto}.status b{font-size:12px}.status p{font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}.list{display:grid;gap:10px}.item{border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:10px}.item:last-child{border-bottom:0}.item b{font-size:12px;display:block}.item small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.badge{display:inline-block;border-radius:99px;padding:5px 8px;background:var(--warnbg);color:var(--warn);font-size:10px;font-weight:800;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:25px 12px;font-size:11px}.empty b{display:block;color:var(--ink);font-size:13px;margin-bottom:5px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 9px;font-size:11px}th{font-size:10px;color:var(--muted);text-transform:uppercase;background:#fafcfb}td small{display:block;color:var(--muted);margin-top:3px}.privacy{font-size:10px;color:var(--muted);line-height:1.5}.toast{position:fixed;right:18px;bottom:18px;background:var(--nav);color:white;border-radius:9px;padding:12px 15px;font-size:11px;box-shadow:var(--shadow);z-index:10;max-width:320px}.hidden{display:none!important}
+.mobile{display:none}
+@media(max-width:900px){.shell{grid-template-columns:205px 1fr}.content{padding:24px 20px}.top{padding:0 20px}}
+@media(max-width:680px){.shell{display:block;padding-bottom:65px}.sidebar{display:none}.top{height:55px;padding:0 14px}.content{padding:20px 13px 28px}.head{display:block}.head .btn{margin-top:13px;width:100%}h1{font-size:25px}.grid{grid-template-columns:1fr}.cards{gap:7px}.stat{padding:11px 9px}.stat strong{font-size:22px}.stat span{font-size:10px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panelhead{padding:15px 14px 11px}.panelbody{padding:0 14px 15px}.mobile{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);left:0;right:0;bottom:0;height:62px;background:white;border-top:1px solid var(--line);z-index:5}.mobile button{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:800}.mobile button.active{color:var(--green)}.mobile b{display:block;font-size:17px}}
+</style>
+</head>
+<body>
+<section id="setup-screen" class="content hidden" style="max-width:520px;padding-top:10vh">
+  <div class="panel"><div class="panelhead"><div><div class="eyebrow">First-time setup</div><h2>Create the administrator</h2><p class="hint">This one-time setup is available from the computer running Afrieye.</p></div></div>
+    <div class="panelbody"><form id="setup-form" class="stack"><div class="field"><label for="setup-user">Administrator username</label><input id="setup-user" required maxlength="80" autocomplete="username"></div><div class="field"><label for="setup-password">Password (at least 10 characters)</label><input id="setup-password" type="password" minlength="10" required autocomplete="new-password"></div><div class="field"><label for="setup-confirm">Confirm password</label><input id="setup-confirm" type="password" minlength="10" required autocomplete="new-password"></div><div id="setup-error" class="alert warning hidden"></div><button class="btn primary" type="submit">Create administrator account</button></form></div>
+  </div>
+</section>
+<section id="auth-screen" class="content" style="max-width:520px;padding-top:10vh">
+  <div class="panel"><div class="panelhead"><div><div class="eyebrow">Afrieye secure workspace</div><h2>Sign in</h2><p class="hint">Use the account created for your role.</p></div></div>
+    <div class="panelbody"><form id="login-form" class="stack"><div class="field"><label for="login-user">Username</label><input id="login-user" autocomplete="username" required></div><div class="field"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required></div><div id="login-error" class="alert warning hidden"></div><button class="btn primary" type="submit">Sign in</button></form><p class="hint" style="margin-top:18px">New staff: choose your role to request access. An administrator must approve it before you can sign in.</p><div class="actions"><button data-request-role="chw" class="btn secondary" type="button">CHW / promoter</button><button data-request-role="doctor" class="btn secondary" type="button">Doctor</button><button data-request-role="county_official" class="btn secondary" type="button">County official</button></div><p class="privacy" style="margin-top:14px">All approved users sign in here. Community health workers create patient accounts.</p></div>
+  </div>
+</section>
+<section id="access-screen" class="content hidden" style="max-width:800px;padding-top:5vh">
+  <div class="panel"><div class="panelhead"><div><div class="eyebrow">Staff onboarding</div><h2>Request access</h2><p class="hint">Your account stays inactive until an administrator reviews and approves your request.</p></div><button id="back-to-login" class="btn secondary" type="button">Back to sign in</button></div>
+    <div class="panelbody"><form id="access-form" class="fields">
+      <div class="field"><label for="access-name">Full name</label><input id="access-name" required maxlength="100"></div>
+      <div class="field"><label for="access-username">Requested username</label><input id="access-username" required maxlength="80" autocomplete="username"></div>
+      <div class="field"><label for="access-contact">Work email or phone</label><input id="access-contact" required maxlength="160"></div>
+      <div class="field"><label for="access-organization">Facility / organization</label><input id="access-organization" required maxlength="160"></div>
+      <div class="field"><label for="access-role">Requested role</label><select id="access-role"><option value="chw">Community health worker / promoter</option><option value="doctor">Eye specialist / doctor</option><option value="county_official">County health official</option></select></div>
+      <div id="access-county-field" class="field hidden"><label for="access-county">County assignment requested</label><select id="access-county"><option>Baringo</option><option>Bomet</option><option>Bungoma</option><option>Busia</option><option>Elgeyo-Marakwet</option><option>Embu</option><option>Garissa</option><option>Homa Bay</option><option>Isiolo</option><option>Kajiado</option><option>Kakamega</option><option>Kericho</option><option>Kiambu</option><option>Kilifi</option><option>Kirinyaga</option><option>Kisii</option><option>Kisumu</option><option>Kitui</option><option>Kwale</option><option>Laikipia</option><option>Lamu</option><option>Machakos</option><option>Makueni</option><option>Mandera</option><option>Marsabit</option><option>Meru</option><option>Migori</option><option>Mombasa</option><option>Murang'a</option><option>Nairobi</option><option>Nakuru</option><option>Nandi</option><option>Narok</option><option>Nyamira</option><option>Nyandarua</option><option>Nyeri</option><option>Samburu</option><option>Siaya</option><option>Taita-Taveta</option><option>Tana River</option><option>Tharaka-Nithi</option><option>Trans Nzoia</option><option>Turkana</option><option>Uasin Gishu</option><option>Vihiga</option><option>Wajir</option><option>West Pokot</option></select></div>
+      <div class="field"><label id="credential-reference-label" for="access-credential-reference">CHW / promoter ID reference</label><input id="access-credential-reference" required maxlength="100" placeholder="Staff or promoter ID number"></div>
+      <div class="field"><label for="access-credential-issuer">Issuing organization</label><input id="access-credential-issuer" required maxlength="160" placeholder="County, facility, or employer"></div>
+      <div class="field full"><label for="access-verification">Work / professional verification details</label><textarea id="access-verification" required maxlength="1000" placeholder="For example, facility and supervisor for CHWs; professional registration details for doctors; appointment and county office for officials."></textarea></div>
+      <div class="field"><label for="access-password">Choose a password (at least 10 characters)</label><input id="access-password" type="password" minlength="10" required autocomplete="new-password"></div>
+      <div class="field"><label for="access-confirm">Confirm password</label><input id="access-confirm" type="password" minlength="10" required autocomplete="new-password"></div>
+      <div class="field full"><div id="access-message" class="alert hidden"></div><p class="privacy">Enter the work or professional credential reference only. Do not enter a full national ID number or upload ID/licence images. An administrator must check the credential with the issuing organization before approval.</p></div>
+      <div class="actions field full"><button class="btn primary" type="submit">Submit access request</button></div>
+    </form></div>
+  </div>
+</section>
+<main id="password-screen" class="content hidden" style="max-width:520px;padding-top:10vh"><div class="panel"><div class="panelhead"><div><div class="eyebrow">First sign in</div><h2>Change your temporary password</h2><p class="hint">Choose at least 10 characters.</p></div></div><div class="panelbody"><form id="password-form" class="stack"><div class="field"><label for="current-password">Temporary password</label><input id="current-password" type="password" required autocomplete="current-password"></div><div class="field"><label for="new-password">New password</label><input id="new-password" type="password" minlength="10" required autocomplete="new-password"></div><div id="password-error" class="alert warning hidden"></div><button class="btn primary" type="submit">Update password</button></form></div></div></main>
+<main id="portal-root" class="hidden"></main>
+<div class="shell hidden">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">A</div><div><b>Afrieye</b><small>Screening workspace</small></div></div>
+  <nav class="nav">
+    <div class="navlabel">Workspace</div>
+    <button class="active" data-view="dashboard">▦ &nbsp; Dashboard</button>
+    <button data-view="new">＋ &nbsp; New screening</button>
+    <button data-view="records">▤ &nbsp; Screening records</button>
+    <button data-view="referrals">↗ &nbsp; Referrals</button>
+  </nav>
+  <div class="worker"><div class="avatar">BM</div><div><b>Bakari Mwangi</b><small>Community Health Worker · Starehe, Nairobi</small></div></div>
+</aside>
+<main>
+  <header class="top"><div class="crumb">Afrieye / <b id="crumb">Dashboard</b></div><span class="demo">DEMO WORKSPACE</span></header>
+  <div class="content">
+    <section id="view-dashboard" class="view active">
+      <div class="head"><div><div class="eyebrow">Community screening</div><h1>Good day, Bakari</h1><p class="sub">Register patients, record retinal images and keep track of screening follow-up.</p></div><button class="btn primary" data-go="new">＋ Start a screening</button></div>
+      <div class="alert warning"><b>Prototype notice:</b> Model output is an experimental prediction, not a diagnosis or referral decision. Every result requires qualified clinical review. Do not use real patient data with this local development server.</div>
+      <div class="cards">
+        <div class="stat"><span>Screenings recorded</span><strong id="stat-all">0</strong><small>This browser session</small></div>
+        <div class="stat"><span>Predictions awaiting review</span><strong id="stat-pending">0</strong><small>Qualified clinician review required</small></div>
+        <div class="stat"><span>Referrals recorded</span><strong id="stat-ref">0</strong><small>Manual clinical workflow pending</small></div>
+      </div>
+      <div class="grid">
+        <div class="stack">
+          <section class="panel"><div class="panelhead"><div><h2>Recent screening records</h2><p class="hint">Entries created during this session</p></div><button class="btn secondary" data-go="records">View all</button></div><div class="panelbody" id="recent"><div class="empty"><b>No records yet</b>Start a screening to add the first record.</div></div></section>
+          <section class="panel"><div class="panelhead"><div><h2>Core MVP workflow</h2><p class="hint">What Afrieye is designed to support</p></div></div><div class="panelbody list">
+            <div class="item"><div><b>1. Patient registration</b><small>Capture a reference ID and essential context.</small></div><span>→</span></div>
+            <div class="item"><div><b>2. Retinal image upload</b><small>Attach an image from compatible retinal imaging equipment.</small></div><span>→</span></div>
+            <div class="item"><div><b>3. Image assessment</b><small>File checks now; clinical image-quality assessment to be integrated.</small></div><span>→</span></div>
+            <div class="item"><div><b>4. AI screening and clinical review</b><small>Local model inference is available when the API is running; clinician review is required.</small></div><span>✓</span></div>
+          </div></section>
+        </div>
+        <div class="stack">
+          <section class="panel"><div class="panelhead"><div><h2>AI model status</h2><p class="hint">Local inference API</p></div></div><div class="panelbody"><div class="status"><div class="statusicon" id="api-icon">…</div><div><b id="api-status">Checking model connection</b><p id="api-detail">Start server.py to load a trained model and enable image inference.</p></div></div><div class="note">Predictions are experimental and must be reviewed by a qualified clinician. This local development API has no authentication.</div></div></section>
+          <section class="panel"><div class="panelhead"><h2>Data privacy</h2></div><div class="panelbody"><p class="privacy">This is a front-end demo. Entries are held temporarily in browser memory and are cleared when the page is refreshed. Do not use real patient identifiers or identifiable patient images. Use synthetic or properly de-identified test data only.</p></div></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-new" class="view">
+      <div class="head"><div><div class="eyebrow">New patient encounter</div><h1>Record a screening</h1><p class="sub">Add patient details and attach a retinal image to a prototype screening record.</p></div></div>
+      <div class="grid">
+        <div class="stack">
+          <section class="panel"><div class="panelhead"><div><h2>1. Patient details</h2><p class="hint">Use fictional demo information only.</p></div></div><div class="panelbody">
+            <form id="form">
+              <div class="fields">
+                <div class="field"><label for="pname">Patient name <span style="color:#9d3d3d">*</span></label><input id="pname" placeholder="e.g. Nehema Wanjiru" required maxlength="80"></div>
+                <div class="field"><label for="pid">Patient reference ID <span style="color:#9d3d3d">*</span></label><input id="pid" placeholder="e.g. AFR-0001" required maxlength="24"></div>
+                <div class="field"><label for="age">Age</label><input id="age" type="number" min="18" max="110" placeholder="e.g. 54"></div>
+                <div class="field"><label for="county">County</label><select id="county"><option>Nairobi</option><option>Nyeri</option><option>Kiambu</option><option>Meru</option><option>Murang'a</option><option>Kisumu</option><option>Mombasa</option><option>Nakuru</option><option>Other</option></select></div>
+                <div class="field"><label for="area">Area / sub-county</label><select id="area"><option>Starehe</option><option>Mathare</option><option>Kibera</option><option>Lang'ata</option><option>Embakasi</option><option>Kasarani</option><option>Westlands</option><option>Dagoretti</option><option>Nyeri Town</option><option>Mukurwe-ini</option><option>Nanyuki</option><option>Thika</option><option>Kisumu Central</option><option>Mombasa Island</option><option>Other</option></select></div>
+                <div class="field"><label for="diabetes">Diabetes history</label><select id="diabetes"><option>Type 2 diabetes</option><option>Type 1 diabetes</option><option>Not recorded</option></select></div>
+                <div class="field"><label for="exam">Last eye examination</label><select id="exam"><option>Never / unknown</option><option>Within the last 12 months</option><option>More than 12 months ago</option></select></div>
+                <div class="field full"><label for="notes">Screening notes (optional)</label><textarea id="notes" maxlength="500" placeholder="Non-identifying notes for this demo record"></textarea></div>
+              </div>
+              <div class="actions"><button type="reset" class="btn secondary">Clear</button><button class="btn primary" type="submit">Save screening record</button></div>
+            </form>
+          </div></section>
+          <section class="panel"><div class="panelhead"><div><h2>2. Retinal image</h2><p class="hint">Choose a JPG, PNG or WebP image.</p></div></div><div class="panelbody">
+            <div class="upload"><div class="symbol">◎</div><b>Select retinal image</b><p>Maximum file size 10 MB · synthetic/de-identified data only</p><input id="image" type="file" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview" alt="Selected image preview"><div id="filemeta" class="filemeta">No image selected</div></div>
+            <div id="quality-note" class="note">Only file format and size are checked here. Blur, exposure, field of view and retinal gradability are not assessed by this prototype.</div>
+          </div></section>
+        </div>
+        <div class="stack">
+          <section class="panel"><div class="panelhead"><div><h2>3. AI screening</h2><p class="hint">Experimental model output</p></div></div><div class="panelbody">
+            <div class="status"><div class="statusicon" id="screen-api-icon">…</div><div><b id="screen-api-status">Checking model connection</b><p id="screen-api-detail">The local model API must be running before an image can be assessed.</p></div></div>
+            <div id="infer-result" class="note hidden" aria-live="polite"></div>
+            <div class="note">A prediction is not a diagnosis or referral decision. A qualified clinician must review every result and the retinal image.</div>
+          </div></section>
+          <section class="panel"><div class="panelhead"><h2>4. Clinical next step</h2></div><div class="panelbody">
+            <div class="list">
+              <div class="item"><div><b>Quality review</b><small>Confirm image is suitable for assessment.</small></div></div>
+              <div class="item"><div><b>Model inference</b><small>Run the loaded prototype model, then send the result and image for clinical review.</small></div></div>
+              <div class="item"><div><b>Clinical review</b><small>Qualified personnel determine referral and follow-up.</small></div></div>
+            </div>
+          </div></section>
+          <p class="privacy">Afrieye is intended to support screening and referral, not replace clinical diagnosis. Ungradable or uncertain images must be directed for appropriate clinical assessment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-records" class="view">
+      <div class="head"><div><div class="eyebrow">Workspace</div><h1>Screening records</h1><p class="sub">Review entries created in this browser session.</p></div><button class="btn primary" data-go="new">＋ New screening</button></div>
+      <section class="panel"><div class="panelhead"><div><h2>All screening records</h2><p class="hint">Demo entries · not saved to a server</p></div><input id="search" style="max-width:220px" placeholder="Search name or ID"></div><div class="panelbody tablewrap" id="table"><div class="empty"><b>No records yet</b>Save a screening to see it here.</div></div></section>
+    </section>
+
+    <section id="view-referrals" class="view">
+      <div class="head"><div><div class="eyebrow">Continuity of care</div><h1>Referral tracking</h1><p class="sub">A place to track referrals after an authorised clinical decision.</p></div></div>
+      <div class="alert info">This MVP does not automatically determine referral urgency. Referral rules and clinical review must be agreed with qualified eye-care professionals.</div>
+      <section class="panel"><div class="panelhead"><div><h2>Referral records</h2><p class="hint">Referral-management functionality is planned for a later MVP iteration.</p></div></div><div class="panelbody" id="ref-list"><div class="empty"><b>No referral records</b>No clinical referral decisions are created by this prototype.</div></div></section>
+    </section>
+  </div>
+</main>
+</div>
+<nav class="mobile hidden">
+  <button class="active" data-view="dashboard"><b>▦</b>Home</button>
+  <button data-view="new"><b>＋</b>Screen</button>
+  <button data-view="records"><b>▤</b>Records</button>
+  <button data-view="referrals"><b>↗</b>Referrals</button>
+</nav>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script type="application/x-disabled">
+(() => {
+  const records = [];
+  let imageFile = null, objectURL = null;
+  const apiBase = new URLSearchParams(location.search).get("api") ||
+    ((location.protocol === "http:" || location.protocol === "https:") ? location.origin : "http://127.0.0.1:8000");
+  const views = ["dashboard","new","records","referrals"];
+  const $ = id => document.getElementById(id);
+  function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function notify(msg){const t=$("toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.add("hidden"),3200);}
+  async function checkApi(){
+    try{
+      const response=await fetch(`${apiBase}/health`);if(!response.ok)throw new Error("API unavailable");
+      const info=await response.json();
+      $("api-icon").textContent="✓";$("api-status").textContent=`${info.backbone} · Connected`;
+      $("api-detail").textContent="Model loaded. Image inference is available on this device.";
+      $("screen-api-icon").textContent="✓";$("screen-api-status").textContent="Inference available";
+      $("screen-api-detail").textContent=`Loaded model: ${info.backbone}. Predictions require clinical review.`;
+    }catch(_){
+      $("api-icon").textContent="!";$("api-status").textContent="Model API not connected";
+      $("api-detail").textContent="Start server.py in PowerShell to load the trained model.";
+      $("screen-api-icon").textContent="!";$("screen-api-status").textContent="Inference unavailable";
+      $("screen-api-detail").textContent="Start the local model API before submitting a retinal image.";
+    }
+  }
+  checkApi();
+  function show(view){
+    views.forEach(v=>$("view-"+v).classList.toggle("active",v===view));
+    document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+    $("crumb").textContent=({dashboard:"Dashboard",new:"New screening",records:"Screening records",referrals:"Referrals"})[view];
+    render();window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+  $("image").addEventListener("change",e=>{
+    const f=e.target.files?.[0];imageFile=null;
+    if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null;
+    $("preview").style.display="none";$("filemeta").textContent="No image selected";
+    if(!f)return;
+    if(!["image/jpeg","image/png","image/webp"].includes(f.type)){e.target.value="";$("quality-note").textContent="Unsupported file. Select JPG, PNG or WebP.";notify("Please select a supported image.");return;}
+    if(f.size>10*1024*1024){e.target.value="";$("quality-note").textContent="File exceeds 10 MB. Choose a smaller demo image.";notify("Image is too large.");return;}
+    imageFile=f;objectURL=URL.createObjectURL(f);$("preview").src=objectURL;$("preview").style.display="block";
+    $("filemeta").textContent=`${f.name} · ${(f.size/1048576).toFixed(2)} MB · File checks passed`;
+    $("quality-note").textContent="File format and size passed. Clinical retinal image quality is still pending; this is not an AI quality check.";
+  });
+  $("form").addEventListener("reset",()=>{
+    setTimeout(()=>{imageFile=null;if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null;$("preview").style.display="none";$("filemeta").textContent="No image selected";$("quality-note").textContent="Only file format and size are checked here. Blur, exposure, field of view and retinal gradability are not assessed by this prototype."},0);
+  });
+  $("form").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const name=$("pname").value.trim(), id=$("pid").value.trim();
+    if(!name||!id){notify("Enter patient name and reference ID.");return;}
+    if(!imageFile){notify("Attach a retinal image before saving.");return;}
+    if(records.some(r=>r.id.toLowerCase()===id.toLowerCase())){notify("That reference ID already exists in this session.");return;}
+    const submitButton=$("form").querySelector('[type="submit"]');submitButton.disabled=true;submitButton.textContent="Running model…";
+    try{
+      const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(new Error("Could not read the selected image."));reader.readAsDataURL(imageFile);});
+      const response=await fetch(`${apiBase}/predict`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:base64})});
+      const result=await response.json();if(!response.ok)throw new Error(result.error||"Model inference failed.");
+      const grade=`${result.predicted_class} (grade ${result.predicted_grade})`;
+      $("infer-result").textContent=`Prototype prediction: ${grade}. This is not a diagnosis; clinician review required.`;$("infer-result").classList.remove("hidden");
+      records.unshift({name,id,age:$("age").value||"—",county:$("county").value,area:$("area").value,diabetes:$("diabetes").value,exam:$("exam").value,notes:$("notes").value.trim(),file:imageFile.name,date:new Date().toLocaleString(),status:"Prediction ready for clinical review",prediction:grade});
+      $("form").reset();imageFile=null;if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null;
+      notify("Prototype prediction completed. Clinical review is required.");show("records");
+    }catch(error){notify(`Could not run inference: ${error.message}`);}
+    finally{submitButton.disabled=false;submitButton.textContent="Save screening record";}
+  });
+  $("search").addEventListener("input",renderTable);
+  function tableHTML(rows){
+    if(!rows.length)return '<div class="empty"><b>No matching records</b>Save a screening record to begin.</div>';
+    return `<table><thead><tr><th>Patient</th><th>Reference ID</th><th>County / area</th><th>Date</th><th>Prototype prediction</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${safe(r.name)}</b><small>${safe(r.age)} years · ${safe(r.diabetes)}</small></td><td>${safe(r.id)}</td><td>${safe(r.county)}<small>${safe(r.area || "—")}</small></td><td>${safe(r.date)}</td><td><span class="badge">${safe(r.prediction || r.status)}</span><small>Clinical review required</small></td></tr>`).join("")}</tbody></table>`;
+  }
+  function renderTable(){const q=($("search")?.value||"").toLowerCase();$("table").innerHTML=tableHTML(records.filter(r=>(r.name+" "+r.id).toLowerCase().includes(q)));}
+  function renderRecent(){
+    $("recent").innerHTML=records.length?`<div class="list">${records.slice(0,4).map(r=>`<div class="item"><div><b>${safe(r.name)} · ${safe(r.id)}</b><small>${safe(r.area || r.county)} · ${safe(r.county)} · ${safe(r.date)}</small></div><span class="badge">${safe(r.status)}</span></div>`).join("")}</div>`:'<div class="empty"><b>No records yet</b>Start a screening to add the first record.</div>';
+  }
+  function render(){
+    $("stat-all").textContent=records.length;$("stat-pending").textContent=records.length;$("stat-ref").textContent="0";
+    renderRecent();renderTable();
+  }
+  render();
+})();
+</script>
+<script src="portal.js"></script>
+</body>
+</html>
